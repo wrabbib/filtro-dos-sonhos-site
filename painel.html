@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel da loja — Filtro dos Sonhos Pedras</title>
+<style>
+:root{--fundo:#f6f1e8;--card:#fffdf8;--ink:#2b2320;--mut:#7a6a5f;--btn:#3a2a22;--btnink:#f6f1e8;--ouro:#a97a2f;--ametista:#6b4e7a;--linha:#e4d9c8;--ok:#2e7d4f;--erro:#b03a2e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fundo);color:var(--ink)}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:8px 0 2px}h2{font-size:19px;margin:26px 0 10px}
+.sub{color:var(--mut);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:18px;margin:14px 0}
+label{display:block;font-weight:600;margin:14px 0 6px;font-size:15px}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--linha);border-radius:12px;font-size:16px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+button{font-size:16px;border:0;border-radius:12px;padding:13px 18px;cursor:pointer;min-height:48px}
+.primario{background:var(--btn);color:var(--btnink);width:100%;font-weight:700;margin-top:18px}
+.secundario{background:#efe6d6;color:var(--ink)}
+.perigo{background:#f7e3e0;color:var(--erro)}
+.linha{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.linha>*{flex:1}
+.check{display:flex;gap:10px;align-items:center;font-weight:600;margin-top:16px}
+.check input{width:22px;height:22px;flex:none}
+.prod{display:flex;gap:14px;align-items:center}
+.prod img{width:64px;height:64px;object-fit:cover;border-radius:12px;background:#eee;flex:none}
+.prod .info{flex:1;min-width:0}.prod b{display:block}
+.prod small{color:var(--mut)}
+.badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#efe6d6}
+.badge.off{background:#f7e3e0;color:var(--erro)}.badge.dest{background:#e9e2f2;color:var(--ametista)}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.acoes button{padding:10px 14px;min-height:44px;font-size:15px}
+.msg{padding:13px 15px;border-radius:12px;margin:14px 0;display:none}
+.msg.ok{display:block;background:#e3f1e8;color:var(--ok)}
+.msg.erro{display:block;background:#f7e3e0;color:var(--erro)}
+.msg.aviso{display:block;background:#fdf3d8;color:#7a5b12}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.topo button{flex:none}
+[hidden]{display:none!important}
+.sup-item{border-top:1px solid var(--linha);padding:12px 0}
+.sup-item small{color:var(--mut)}
+.resp{background:#efe6d6;border-radius:12px;padding:10px 12px;margin-top:8px}
+footer{color:var(--mut);text-align:center;font-size:14px;margin-top:34px}
+</style>
+</head>
+<body>
+<main>
+  <div class="topo">
+    <div>
+      <h1>Painel da loja</h1>
+      <p class="sub">Filtro dos Sonhos Pedras · cadastro de produtos</p>
+    </div>
+    <button class="secundario" id="sair" hidden>Sair</button>
+  </div>
+
+  <div class="msg" id="msg" role="status"></div>
+
+  <section class="card" id="semBackend" hidden>
+    <h2 style="margin-top:0">Falta ligar o banco de dados</h2>
+    <p>O painel está pronto, mas o Supabase ainda não foi conectado a este site.
+    Enquanto isso, a loja mostra o catálogo de exemplo.</p>
+    <p><b>Passo que falta (Hipa Digital):</b> criar o projeto Supabase da loja,
+    rodar <code>supabase/schema.sql</code>, criar o login da lojista e colocar
+    <code>SUPABASE_URL</code> e <code>SUPABASE_ANON_KEY</code> nas variáveis
+    de ambiente da Vercel. Depois é só recarregar esta página.</p>
+  </section>
+
+  <section class="card" id="loginCard" hidden>
+    <h2 style="margin-top:0">Entrar</h2>
+    <label for="email">E-mail</label>
+    <input id="email" type="email" autocomplete="username" inputmode="email">
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" autocomplete="current-password">
+    <button class="primario" id="entrar">Entrar no painel</button>
+    <p class="sub" style="margin-top:12px">Esqueceu a senha? Fale com a Hipa Digital pelo WhatsApp.</p>
+  </section>
+
+  <div id="app" hidden>
+    <section class="card">
+      <h2 style="margin-top:0" id="formTitulo">Novo produto</h2>
+      <input type="hidden" id="fId">
+      <label for="fNome">Nome da peça *</label>
+      <input id="fNome" placeholder="Ex.: Colar de ametista">
+      <div class="linha">
+        <div>
+          <label for="fCat">Categoria</label>
+          <select id="fCat">
+            <option value="colares">Colares</option>
+            <option value="brincos">Brincos</option>
+            <option value="aneis">Anéis</option>
+            <option value="pulseiras">Pulseiras</option>
+            <option value="pedras">Pedras naturais</option>
+          </select>
+        </div>
+        <div>
+          <label for="fPreco">Preço (R$) *</label>
+          <input id="fPreco" inputmode="decimal" placeholder="189,00">
+        </div>
+      </div>
+      <label for="fPedra">Pedra / material</label>
+      <input id="fPedra" placeholder="Ex.: Ametista">
+      <label for="fDesc">Descrição</label>
+      <textarea id="fDesc" placeholder="Conte o que a cliente precisa saber da peça"></textarea>
+      <label for="fTag">Selo no card (opcional)</label>
+      <input id="fTag" placeholder="Ex.: Confecção própria, Mais desejado">
+      <label for="fFoto">Foto da peça</label>
+      <input id="fFoto" type="file" accept="image/*">
+      <label for="fFotoUrl">…ou endereço da foto (URL)</label>
+      <input id="fFotoUrl" inputmode="url" placeholder="https://…">
+      <img id="fPreview" alt="" hidden style="width:110px;height:110px;object-fit:cover;border-radius:14px;margin-top:12px">
+      <label class="check"><input type="checkbox" id="fDestaque"> Destaque (aparece primeiro)</label>
+      <label class="check"><input type="checkbox" id="fAtivo" checked> Visível na loja</label>
+      <button class="primario" id="salvar">Salvar produto</button>
+      <button class="secundario" id="cancelarEdicao" hidden style="width:100%;margin-top:10px">Cancelar edição</button>
+    </section>
+
+    <h2>Produtos cadastrados</h2>
+    <div id="lista"></div>
+
+    <section class="card">
+      <h2 style="margin-top:0">Suporte Hipa Digital</h2>
+      <p class="sub">Precisa de ajuda com o site? Escreva aqui que a Hipa Digital recebe no painel dela e responde por aqui.</p>
+      <label for="supTexto">Sua mensagem</label>
+      <textarea id="supTexto" placeholder="Ex.: Quero trocar a foto da capa do site"></textarea>
+      <button class="primario" id="supEnviar">Enviar para a Hipa Digital</button>
+      <div id="supLista"></div>
+    </section>
+  </div>
+
+  <footer>Produzido por Hipa Digital</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+var sb = null, editando = null;
+var $ = function(id){ return document.getElementById(id); };
+function aviso(texto, tipo){
+  var m = $("msg"); m.textContent = texto; m.className = "msg " + (tipo || "ok");
+  m.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+function fmt(v){ return (+v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
+function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+async function iniciar(){
+  var cfg = {};
+  try { cfg = await (await fetch("/api/config")).json(); } catch(e) {}
+  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || !window.supabase) {
+    $("semBackend").hidden = false; return;
+  }
+  sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+  var sessao = await sb.auth.getSession();
+  if (sessao.data.session) mostrarApp(); else $("loginCard").hidden = false;
+  sb.auth.onAuthStateChange(function(_e, s){
+    if (s) mostrarApp();
+    else { $("app").hidden = true; $("sair").hidden = true; $("loginCard").hidden = false; }
+  });
+}
+
+$("entrar").addEventListener("click", async function(){
+  var r = await sb.auth.signInWithPassword({email:$("email").value.trim(), password:$("senha").value});
+  if (r.error) aviso("Não consegui entrar: confira e-mail e senha.", "erro");
+});
+$("sair").addEventListener("click", function(){ sb.auth.signOut(); });
+
+async function mostrarApp(){
+  $("loginCard").hidden = true; $("app").hidden = false; $("sair").hidden = false;
+  await listar(); await listarSuporte();
+}
+
+async function listar(){
+  var r = await sb.from("produtos").select("*")
+    .order("destaque",{ascending:false}).order("created_at",{ascending:false});
+  if (r.error) { aviso("Erro ao listar produtos: " + r.error.message, "erro"); return; }
+  var itens = r.data || [];
+  $("lista").innerHTML = itens.length ? itens.map(function(p){
+    return '<div class="card"><div class="prod">' +
+      (p.foto_url ? '<img src="'+esc(p.foto_url)+'" alt="">' : '<img alt="">') +
+      '<div class="info"><b>'+esc(p.nome)+'</b><small>'+esc(p.categoria)+' · '+esc(p.pedra)+' · '+fmt(p.preco)+'</small><br>' +
+      (p.ativo ? '<span class="badge">Na loja</span>' : '<span class="badge off">Oculto</span>') +
+      (p.destaque ? ' <span class="badge dest">Destaque</span>' : '') +
+      '</div></div><div class="acoes">' +
+      '<button class="secundario" data-editar="'+p.id+'">Editar</button>' +
+      '<button class="secundario" data-alternar="'+p.id+'">'+(p.ativo?"Ocultar":"Mostrar")+'</button>' +
+      '<button class="perigo" data-excluir="'+p.id+'">Excluir</button>' +
+      '</div></div>';
+  }).join("") : '<div class="card">Nenhum produto ainda. Cadastre o primeiro no formulário acima — ele aparece na loja na hora.</div>';
+  window._produtos = itens;
+}
+
+$("lista").addEventListener("click", async function(e){
+  var ed = e.target.closest("[data-editar]"), al = e.target.closest("[data-alternar]"), ex = e.target.closest("[data-excluir]");
+  var p = (window._produtos||[]).find(function(x){ return x.id === (ed||al||ex||{}).dataset?.[ed?"editar":al?"alternar":"excluir"]; });
+  if (ed && p) {
+    editando = p; $("formTitulo").textContent = "Editar produto";
+    $("fId").value=p.id; $("fNome").value=p.nome; $("fCat").value=p.categoria;
+    $("fPreco").value=String(p.preco).replace(".",","); $("fPedra").value=p.pedra||"";
+    $("fDesc").value=p.descricao||""; $("fTag").value=p.tag||"";
+    $("fFotoUrl").value=p.foto_url||""; $("fDestaque").checked=!!p.destaque; $("fAtivo").checked=!!p.ativo;
+    mostrarPreview(p.foto_url); $("cancelarEdicao").hidden=false;
+    window.scrollTo({top:0,behavior:"smooth"});
+  } else if (al && p) {
+    var r = await sb.from("produtos").update({ativo:!p.ativo, updated_at:new Date().toISOString()}).eq("id",p.id);
+    if (r.error) aviso("Erro: "+r.error.message,"erro"); else { aviso(p.ativo?"Produto ocultado da loja.":"Produto visível na loja."); listar(); }
+  } else if (ex && p) {
+    if (!confirm("Excluir “"+p.nome+"” de vez?")) return;
+    var r2 = await sb.from("produtos").delete().eq("id",p.id);
+    if (r2.error) aviso("Erro: "+r2.error.message,"erro"); else { aviso("Produto excluído."); listar(); }
+  }
+});
+
+function mostrarPreview(url){
+  var img = $("fPreview");
+  if (url) { img.src = url; img.hidden = false; } else img.hidden = true;
+}
+$("fFoto").addEventListener("change", function(){
+  if (this.files[0]) mostrarPreview(URL.createObjectURL(this.files[0]));
+});
+$("fFotoUrl").addEventListener("input", function(){ mostrarPreview(this.value.trim()); });
+$("cancelarEdicao").addEventListener("click", limparForm);
+function limparForm(){
+  editando=null; $("formTitulo").textContent="Novo produto";
+  ["fId","fNome","fPreco","fPedra","fDesc","fTag","fFotoUrl"].forEach(function(id){$(id).value="";});
+  $("fFoto").value=""; $("fDestaque").checked=false; $("fAtivo").checked=true;
+  mostrarPreview(""); $("cancelarEdicao").hidden=true;
+}
+
+$("salvar").addEventListener("click", async function(){
+  var nome = $("fNome").value.trim();
+  var preco = parseFloat($("fPreco").value.replace(/\./g,"").replace(",","."));
+  if (!nome) return aviso("Dê um nome para a peça.", "erro");
+  if (isNaN(preco) || preco < 0) return aviso("Confira o preço (ex.: 189,00).", "erro");
+  this.disabled = true;
+  try {
+    var fotoUrl = $("fFotoUrl").value.trim();
+    var arquivo = $("fFoto").files[0];
+    if (arquivo) {
+      var caminho = Date.now() + "-" + arquivo.name.replace(/[^\w.\-]/g,"_");
+      var up = await sb.storage.from("produtos").upload(caminho, arquivo, {upsert:true});
+      if (up.error) throw new Error("foto: " + up.error.message);
+      fotoUrl = sb.storage.from("produtos").getPublicUrl(caminho).data.publicUrl;
+    }
+    var dados = {
+      nome:nome, categoria:$("fCat").value, pedra:$("fPedra").value.trim(),
+      preco:preco, descricao:$("fDesc").value.trim(), tag:$("fTag").value.trim(),
+      foto_url:fotoUrl, destaque:$("fDestaque").checked, ativo:$("fAtivo").checked,
+      updated_at:new Date().toISOString()
+    };
+    var r = editando
+      ? await sb.from("produtos").update(dados).eq("id", editando.id)
+      : await sb.from("produtos").insert(dados);
+    if (r.error) throw new Error(r.error.message);
+    aviso(editando ? "Produto atualizado — já está na loja." : "Produto cadastrado — já está na loja.");
+    limparForm(); listar();
+  } catch(err) {
+    aviso("Não salvou: " + err.message, "erro");
+  } finally { this.disabled = false; }
+});
+
+/* Suporte Hipa Digital */
+$("supEnviar").addEventListener("click", async function(){
+  var texto = $("supTexto").value.trim();
+  if (!texto) return aviso("Escreva a mensagem de suporte.", "erro");
+  var user = (await sb.auth.getUser()).data.user;
+  var r = await sb.from("suporte_mensagens")
+    .insert({mensagem:texto, autor_email:user ? user.email : ""});
+  if (r.error) return aviso("Não enviou: " + r.error.message, "erro");
+  $("supTexto").value = "";
+  aviso("Mensagem enviada para a Hipa Digital.");
+  listarSuporte();
+});
+async function listarSuporte(){
+  var r = await sb.from("suporte_mensagens").select("*")
+    .order("created_at",{ascending:false}).limit(20);
+  if (r.error) return;
+  $("supLista").innerHTML = (r.data||[]).map(function(m){
+    return '<div class="sup-item"><small>'+new Date(m.created_at).toLocaleString("pt-BR")+' · '+esc(m.status)+'</small><br>'+esc(m.mensagem)+
+      (m.resposta ? '<div class="resp"><b>Hipa Digital:</b> '+esc(m.resposta)+'</div>' : '')+'</div>';
+  }).join("");
+}
+
+iniciar();
+</script>
+</body>
+</html>
