@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Filtro dos Sonhos Pedras — Semijoias e Pedras Naturais em Itajaí</title>
+<meta name="description" content="Semijoias e pedras naturais em Itajaí/SC. Colares de confecção própria, feitos sob medida. Loja no Mercado Giassi G1.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecdf; --bg2:#ece0cd; --card:#fdfaf4; --ink:#33241c; --muted:#6f5b4c;
+  --gold:#9a743e; --gold2:#b98f52; --ametista:#5e445e; --quartzo:#b97f74; --verde:#40584c;
+  --line:#ddcdb4; --btn:#33241c; --btnink:#f7efe1; --wa:#1f7a4d;
+  --shadow:0 18px 40px rgba(51,36,28,.14); --r:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#211713;--bg2:#2a1e18;--card:#2e211b;--ink:#f1e6d4;--muted:#c4ab90;
+  --gold:#c9a05e;--gold2:#d9b878;--ametista:#c3a3c6;--quartzo:#e0aa9e;--verde:#9dc3ae;
+  --line:#4a372a;--btn:#e8d9bd;--btnink:#33241c;--wa:#35b26f;--shadow:0 18px 40px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Jost,system-ui,sans-serif;font-size:17px;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.serif{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.modelo{background:var(--ametista);color:#fff;text-align:center;font-size:14px;padding:8px 16px;letter-spacing:.02em}
+@media (prefers-color-scheme:dark){.modelo{background:#3d2b3f}}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:18px;padding:10px 0}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;min-height:48px}
+.logo svg{width:42px;height:42px;color:var(--ink);flex:none}
+.logo .nome{font-family:Marcellus,serif;font-size:21px;line-height:1.05}
+.logo .sub{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-top:3px}
+nav.main{margin-left:auto;display:flex;gap:4px}
+nav.main a{text-decoration:none;padding:12px 12px;font-size:16px;color:var(--muted)}
+nav.main a:hover{color:var(--ink)}
+.cartbtn{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--btn);color:var(--btnink);border:0;border-radius:999px;padding:10px 18px;font-weight:600}
+.cartbtn .n{background:var(--gold2);color:#33241c;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:14px;padding:0 6px}
+@media(max-width:820px){nav.main{display:none}.logo .nome{font-size:17px;white-space:nowrap}.logo .sub{font-size:9px;letter-spacing:.22em;white-space:nowrap}.logo svg{width:36px;height:36px}.cartbtn{padding:9px 14px}}
+.wrap.hero{padding-left:20px;padding-right:20px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:56px 0 64px}
+.hero .kicker{color:var(--gold);letter-spacing:.28em;text-transform:uppercase;font-size:13px;font-weight:600}
+.hero h1{font-size:clamp(40px,6vw,68px);margin:14px 0 18px}
+.hero p.lead{font-size:20px;color:var(--muted);max-width:34rem;margin:0 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--btn);color:var(--btnink);border:1px solid var(--btn);
+  border-radius:999px;padding:13px 26px;text-decoration:none;font-weight:600;font-size:16px;min-height:48px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--gold)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.hero .facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;color:var(--muted);font-size:15px}
+.hero .facts b{color:var(--ink);font-family:Marcellus,serif;font-size:20px;display:block}
+.heroart{position:relative}
+.heroart .foto{border-radius:999px 999px var(--r) var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.heroart img{width:100%;height:560px;object-fit:cover;display:block}
+.heroart .selo{position:absolute;left:-14px;bottom:26px;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:14px 18px;box-shadow:var(--shadow);max-width:270px}
+.heroart .selo b{font-family:Marcellus,serif;font-size:17px;display:block}
+.heroart .selo span{color:var(--muted);font-size:14.5px}
+.heroart .anel{position:absolute;top:-26px;right:8px;width:104px;height:104px;color:var(--gold);opacity:.9}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:36px 0 44px;gap:34px}.heroart img{height:420px}.heroart .selo{left:10px}}
+.faixa{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:13px 0}
+.faixa .trilho{display:flex;gap:44px;white-space:nowrap;font-family:Marcellus,serif;font-size:18px;color:var(--muted);width:max-content;animation:rola 36s linear infinite}
+.faixa .trilho span::after{content:"◆";color:var(--gold);font-size:10px;margin-left:44px;vertical-align:2px}
+@keyframes rola{to{transform:translateX(-50%)}}
+section{padding:64px 0}
+.sec-head{max-width:44rem;margin-bottom:30px}
+.sec-head h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:10px}
+.sec-head p{color:var(--muted);margin:0;font-size:18px}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.chip{border:1px solid var(--gold);background:transparent;color:var(--ink);border-radius:999px;padding:9px 20px;font-size:16px}
+.chip[aria-pressed="true"]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.busca{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.busca input,.busca select{font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);min-height:44px}
+.nota{color:var(--muted);font-size:14.5px;margin:10px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}.busca{margin-left:0;width:100%}.busca input{flex:1}}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.prod .ph{position:relative;border:0;padding:0;background:none;display:block;width:100%}
+.prod img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.prod .tag{position:absolute;top:10px;left:10px;background:var(--card);color:var(--ametista);border:1px solid var(--line);
+  font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.prod .corpo{padding:16px 16px 18px;display:flex;flex-direction:column;gap:5px;flex:1}
+.prod h3{font-size:19px}
+.prod .pedra{color:var(--muted);font-size:14.5px}
+.prod .preco{margin-top:auto;padding-top:10px}
+.prod .preco b{font-size:21px;font-weight:600}
+.prod .preco small{display:block;color:var(--muted);font-size:12.5px}
+.prod .add{margin-top:10px;width:100%;background:var(--btn);color:var(--btnink);border:0;border-radius:999px;padding:11px;font-weight:600}
+.prod .add:active{transform:scale(.98)}
+.vazio{grid-column:1/-1;text-align:center;color:var(--muted);padding:44px 0}
+.sobmedida{background:var(--bg2);border-block:1px solid var(--line)}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:34px 0}
+@media(max-width:820px){.passos{grid-template-columns:1fr}}
+.passo{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.passo .num{width:46px;height:46px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;
+  font-family:Marcellus,serif;font-size:20px;color:var(--gold);margin-bottom:16px}
+.passo h3{font-size:22px;margin-bottom:8px}
+.passo p{color:var(--muted);margin:0}
+.pedras{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:820px){.pedras{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.pedras{grid-template-columns:1fr}}
+.pedra-card{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:var(--card);text-align:left;width:100%;color:var(--ink)}
+.pedra-card .gema{width:34px;height:34px;border-radius:50% 50% 50% 6px;transform:rotate(45deg);margin-bottom:16px;border:1px solid rgba(0,0,0,.15)}
+.pedra-card h3{font-size:22px;margin-bottom:6px}
+.pedra-card p{color:var(--muted);margin:0;font-size:15.5px}
+.pedra-card .ver{color:var(--gold);font-weight:600;font-size:14.5px;display:block;margin-top:12px}
+.loja{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media(max-width:820px){.loja{grid-template-columns:1fr}}
+.loja img{width:100%;height:440px;object-fit:cover;border-radius:var(--r);border:1px solid var(--line);display:block}
+.loja ul{list-style:none;padding:0;margin:22px 0;display:grid;gap:14px}
+.loja li{display:flex;gap:12px;color:var(--muted)}
+.loja li b{color:var(--ink)}
+.loja .ico{color:var(--gold);flex:none;margin-top:3px}
+.cuidados{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:820px){.cuidados{grid-template-columns:1fr}}
+.cuidado{border-top:2px solid var(--gold);padding-top:18px}
+.cuidado h3{font-size:21px;margin-bottom:8px}
+.cuidado p{color:var(--muted);margin:0}
+.insta{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:700px){.insta{grid-template-columns:repeat(2,1fr)}}
+.insta a{border-radius:14px;overflow:hidden;border:1px solid var(--line);display:block}
+.insta img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-family:Marcellus,serif;font-size:20px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:48px;align-items:center}
+summary::after{content:"+";color:var(--gold);font-size:26px}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:0 0 18px;max-width:46rem}
+footer{background:var(--btn);color:var(--btnink);padding:52px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+@media(max-width:820px){footer .cols{grid-template-columns:1fr}}
+footer .logo{color:var(--btnink)} footer .logo svg{color:var(--btnink)}
+footer p,footer a{color:color-mix(in srgb,var(--btnink) 78%,transparent)}
+footer a{display:inline-flex;padding:6px 0;text-decoration:none;min-height:36px;align-items:center}
+footer h3{font-size:18px;margin-bottom:12px}
+footer .fim{border-top:1px solid color-mix(in srgb,var(--btnink) 25%,transparent);margin-top:38px;padding-top:20px;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14.5px}
+.wa-float{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:45;
+  width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow);text-decoration:none}
+dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:0;max-width:min(680px,94vw);width:100%;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(30,20,14,.55)}
+.dlg-corpo{padding:26px}
+.fechar{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;z-index:2}
+.qv{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:620px){.qv{grid-template-columns:1fr}}
+.qv img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
+.qv h3{font-size:28px;margin:6px 0 8px}
+.qv .desc{color:var(--muted)}
+.qv .preco b{font-size:26px}
+.qv .preco small{display:block;color:var(--muted)}
+.qtd{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.qtd button{width:44px;height:44px;border:0;background:transparent;color:var(--ink);font-size:20px}
+.qtd span{min-width:34px;text-align:center;font-weight:600}
+.linha-botoes{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.drawer{position:fixed;inset:0;z-index:60;display:none}
+.drawer.aberto{display:block}
+.drawer .fundo{position:absolute;inset:0;background:rgba(30,20,14,.55)}
+.drawer .painel{position:absolute;top:0;right:0;height:100%;width:min(430px,94vw);background:var(--card);color:var(--ink);
+  display:flex;flex-direction:column;box-shadow:var(--shadow);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.drawer .cab{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.drawer .cab h2{font-size:26px}
+.drawer .itens{flex:1;overflow:auto;padding:16px 22px;display:grid;gap:16px;align-content:start}
+.item{display:grid;grid-template-columns:68px 1fr auto;gap:14px;align-items:center}
+.item img{width:68px;height:68px;object-fit:cover;border-radius:12px}
+.item .nm{font-weight:600;line-height:1.3}
+.item .un{color:var(--muted);font-size:14px}
+.item .rem{background:none;border:0;color:var(--quartzo);padding:8px 4px;min-height:36px;font-size:14.5px;text-align:left}
+.drawer .rodape{border-top:1px solid var(--line);padding:20px 22px;display:grid;gap:12px}
+.total{display:flex;justify-content:space-between;font-size:19px}
+.total b{font-size:23px}
+.drawer .rodape .btn{justify-content:center;width:100%}
+.mini{color:var(--muted);font-size:13.5px;text-align:center;margin:0}
+form.checkout{display:grid;gap:14px}
+form.checkout label{display:grid;gap:6px;font-weight:600;font-size:15px}
+form.checkout input,form.checkout select,form.checkout textarea{font:inherit;font-weight:400;padding:12px 14px;border:1px solid var(--line);
+  border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+.radio-linha{display:flex;gap:10px;flex-wrap:wrap}
+.radio-linha label,form.checkout .radio-linha label{display:flex;border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;display:flex;gap:8px;align-items:center;min-height:44px}
+.radio-linha input{width:20px;height:20px;min-height:0;padding:0;accent-color:var(--gold);flex:none}
+.aviso{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--muted);font-size:15px}
+.sucesso{text-align:center;padding:10px 0}
+.sucesso .ok{width:72px;height:72px;border-radius:50%;border:2px solid var(--verde);color:var(--verde);display:grid;place-items:center;margin:0 auto 18px;font-size:34px}
+.toast{position:fixed;left:50%;transform:translate(-50%,-12px);top:calc(118px + env(safe-area-inset-top,0px));
+  background:var(--btn);color:var(--btnink);padding:13px 24px;border-radius:999px;z-index:70;opacity:0;pointer-events:none;transition:.25s;font-weight:600;max-width:92vw;text-align:center}
+.toast.mostra{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="modelo">Modelo para análise da loja — fotos e valores ilustrativos. O pagamento online entra na versão final.</div>
+
+<header>
+  <div class="wrap hbar">
+    <a class="logo" href="#inicio" aria-label="Filtro dos Sonhos Pedras — início">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="32" cy="24" r="17"/><circle cx="32" cy="24" r="10.5"/>
+        <path d="M32 7v34M15 24h34M20 12l24 24M44 12L20 36"/>
+        <path d="M22 39v7M32 41v8M42 39v7"/>
+        <path d="M22 46c-3 4-3 8 0 11 3-3 3-7 0-11ZM32 49c-3 4-3 8 0 11 3-3 3-7 0-11ZM42 46c-3 4-3 8 0 11 3-3 3-7 0-11Z"/>
+      </svg>
+      <span><span class="nome">Filtro dos Sonhos</span><span class="sub" style="display:block">Pedras e Acessórios</span></span>
+    </a>
+    <nav class="main" aria-label="Navegação principal">
+      <a href="#catalogo">Peças</a><a href="#sob-medida">Sob medida</a><a href="#pedras">Pedras</a>
+      <a href="#loja">Loja física</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <button class="cartbtn" id="abrirCarrinho" aria-label="Abrir sacola">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+      Sacola <span class="n" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="wrap hero">
+    <div>
+      <p class="kicker">Semijoias &amp; pedras naturais · Itajaí/SC</p>
+      <h1>Beleza, elegância e autenticidade</h1>
+      <p class="lead">Do clássico ao moderno, peças que valorizam o seu estilo — e colares de confecção própria, feitos sob medida com a pedra, a combinação e o comprimento que você escolher.</p>
+      <div class="ctas">
+        <a class="btn" href="#catalogo">Ver as peças</a>
+        <a class="btn ghost" href="https://wa.me/5547997865869?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conhecer%20as%20pe%C3%A7as." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </div>
+      <div class="facts">
+        <span><b>456</b>publicações no Instagram</span>
+        <span><b>3.758</b>seguidores acompanhando</span>
+        <span><b>G1</b>Mercado Giassi, Itajaí</span>
+      </div>
+    </div>
+    <div class="heroart">
+      <svg class="anel" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <circle cx="32" cy="24" r="17"/><circle cx="32" cy="24" r="10.5"/>
+        <path d="M32 7v34M15 24h34M20 12l24 24M44 12L20 36M22 39v7M32 41v8M42 39v7"/>
+        <path d="M22 46c-3 4-3 8 0 11 3-3 3-7 0-11ZM32 49c-3 4-3 8 0 11 3-3 3-7 0-11ZM42 46c-3 4-3 8 0 11 3-3 3-7 0-11Z"/>
+      </svg>
+      <div class="foto"><img src="img/830628086a33.jpg" alt="Mulher usando colar e brincos dourados elegantes" width="1028" height="673"></div>
+      <div class="selo"><b>Loja física no Giassi</b><span>Av. Osvaldo Reis, 839 — Fazenda, Itajaí · G1. Venha conhecer as peças de perto.</span></div>
+    </div>
+  </div>
+
+  <div class="faixa" aria-hidden="true"><div class="trilho" id="trilho"></div></div>
+
+  <section id="catalogo">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>As peças</h2>
+        <p>Escolha por categoria, monte sua sacola e finalize pelo WhatsApp da loja — ou retire pessoalmente no Giassi.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar por categoria" id="chips"></div>
+      <div class="filtros">
+        <div class="busca">
+          <input type="search" id="busca" placeholder="Buscar peça ou pedra…" aria-label="Buscar peça ou pedra">
+          <select id="ordem" aria-label="Ordenar peças">
+            <option value="destaque">Destaques</option>
+            <option value="menor">Menor valor</option>
+            <option value="maior">Maior valor</option>
+            <option value="nome">Nome (A–Z)</option>
+          </select>
+        </div>
+      </div>
+      <p class="nota">Neste modelo, fotos e valores são ilustrativos, para a loja aprovar o formato. Na versão final entram as fotos reais do Instagram e os preços oficiais.</p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="sobmedida" id="sob-medida">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Colar feito sob medida, do seu jeito</h2>
+        <p>Os colares de pedras naturais são de confecção própria da Filtro dos Sonhos. Você escolhe e a peça nasce combinando com você.</p>
+      </div>
+      <div class="passos">
+        <div class="passo"><div class="num">1</div><h3>Escolha a pedra</h3><p>Ametista, olho de tigre, quartzo rosa e outras pedras naturais — cada uma com cor, forma e energia próprias.</p></div>
+        <div class="passo"><div class="num">2</div><h3>Monte a combinação</h3><p>Cores, pérola barroca, pingentes e o comprimento ideal para o seu colo e para o seu estilo.</p></div>
+        <div class="passo"><div class="num">3</div><h3>Encomende no WhatsApp</h3><p>Conte a ideia para a loja, combine prazo e retirada no Giassi ou envio, e receba uma peça exclusiva.</p></div>
+      </div>
+      <a class="btn wa" href="https://wa.me/5547997865869?text=Ol%C3%A1!%20Quero%20encomendar%20um%20colar%20de%20pedras%20naturais%20sob%20medida." target="_blank" rel="noopener">Encomendar meu colar</a>
+    </div>
+  </section>
+
+  <section id="pedras">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Compre pela pedra</h2>
+        <p>Cada pedra carrega um significado tradicional. Toque em uma para ver as peças relacionadas no catálogo.</p>
+      </div>
+      <div class="pedras" id="pedrasGrid"></div>
+    </div>
+  </section>
+
+  <section id="loja" style="padding-top:0">
+    <div class="wrap loja">
+      <img src="img/247502f3bd30.jpg" alt="Pedras naturais roladas e coloridas" width="900" height="900" loading="lazy">
+      <div>
+        <div class="sec-head" style="margin-bottom:0">
+          <h2>Venha conhecer a loja</h2>
+          <p>Depois do BravaMall, a Filtro dos Sonhos abriu um novo capítulo em Itajaí — com o mesmo carinho por cada detalhe.</p>
+        </div>
+        <ul>
+          <li><span class="ico">◆</span><span><b>Endereço</b><br>Mercado Giassi — G1 · Av. Osvaldo Reis, 839, Fazenda, Itajaí/SC</span></li>
+          <li><span class="ico">◆</span><span><b>WhatsApp</b><br><a href="https://wa.me/5547997865869" target="_blank" rel="noopener">(47) 99786-5869</a> — peça fotos, valores e encomendas</span></li>
+          <li><span class="ico">◆</span><span><b>Instagram</b><br><a href="https://www.instagram.com/lojafiltrodossonhospedras" target="_blank" rel="noopener">@lojafiltrodossonhospedras</a> — novidades e combinações toda semana</span></li>
+          <li><span class="ico">◆</span><span><b>Horário</b><br>Confirme o horário do dia pelo WhatsApp antes de ir.</span></li>
+        </ul>
+        <div class="ctas">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Giassi+Supermercados+Av.+Osvaldo+Reis+839+Itaja%C3%AD" target="_blank" rel="noopener">Como chegar</a>
+          <a class="btn ghost" href="https://wa.me/5547997865869?text=Ol%C3%A1!%20Qual%20o%20hor%C3%A1rio%20da%20loja%20hoje%3F" target="_blank" rel="noopener">Perguntar horário</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sobmedida" id="cuidados">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Cuidados com a sua peça</h2>
+        <p>Semijoia bem cuidada dura muito mais. Três hábitos simples fazem a diferença.</p>
+      </div>
+      <div class="cuidados">
+        <div class="cuidado"><h3>Evite o contato direto</h3><p>Perfume, creme, suor e água do mar aceleram o desgaste do banho. Coloque a peça por último, ao se arrumar, e tire antes do banho.</p></div>
+        <div class="cuidado"><h3>Guarde separada e seca</h3><p>Um saquinho ou caixinha para cada peça evita riscos e atrito entre pedras e metais. Longe da umidade do banheiro.</p></div>
+        <div class="cuidado"><h3>Limpe com flanela macia</h3><p>Depois de usar, passe uma flanela seca e macia. Para garantia e eventuais ajustes, fale com a loja e confirme as condições da sua peça.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="instagram">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Direto do Instagram da loja</h2>
+        <p>Combinações e novidades em <a href="https://www.instagram.com/lojafiltrodossonhospedras" target="_blank" rel="noopener">@lojafiltrodossonhospedras</a>. Toque em um card para abrir a publicação real — neste modelo as fotos dos cards são ilustrativas.</p>
+      </div>
+      <div class="insta">
+        <a href="https://www.instagram.com/p/DhSwUb9GwHh/" target="_blank" rel="noopener" aria-label="Ver publicação: a beleza está nos detalhes"><img src="img/a5b31231ec0f.jpg" alt="Brincos dourados em formato de gota" loading="lazy"></a>
+        <a href="https://www.instagram.com/p/Df-trA8m_zC/" target="_blank" rel="noopener" aria-label="Ver publicação: colares de confecção própria"><img src="img/e1f0ab5a9bbe.jpg" alt="Colar de pedras roxas com pérola" loading="lazy"></a>
+        <a href="https://www.instagram.com/p/DgQUJwfG2G_/" target="_blank" rel="noopener" aria-label="Ver publicação: pedras naturais e semijoias"><img src="img/ebaa4847852d.jpg" alt="Conjunto com pedras verdes" loading="lazy"></a>
+        <a href="https://www.instagram.com/p/DdkMgGLNnSD/" target="_blank" rel="noopener" aria-label="Ver publicação: cristal turmalinado"><img src="img/cd0ec12e010c.jpg" alt="Conjunto dourado com cristal turmalinado" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="duvidas" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><h2>Dúvidas frequentes</h2></div>
+      <details><summary>Como compro pelo site?</summary><p>Monte sua sacola aqui e finalize: o pedido chega pronto no WhatsApp da loja, onde você confirma disponibilidade, pagamento e entrega ou retirada. Na versão final do site, o pagamento online (Pix e cartão) entra direto na página.</p></details>
+      <details><summary>Posso retirar na loja?</summary><p>Sim. A loja fica no G1 do Mercado Giassi, na Av. Osvaldo Reis, 839, Fazenda, Itajaí/SC. Combine pelo WhatsApp e retire pessoalmente.</p></details>
+      <details><summary>Vocês fazem peça sob medida?</summary><p>Os colares de pedras naturais são de confecção própria: você escolhe combinações, cores e comprimentos. Algumas peças de semijoia também são sob encomenda — confirme pelo WhatsApp.</p></details>
+      <details><summary>Enviam para outras cidades?</summary><p>Combine pelo WhatsApp (47) 99786-5869: a loja confirma prazo e valor do envio para o seu endereço antes de fechar o pedido.</p></details>
+      <details><summary>E se a peça precisar de ajuste ou troca?</summary><p>Fale com a loja pelo WhatsApp ou pessoalmente no Giassi. As condições de garantia e troca são confirmadas no atendimento, conforme a peça.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="#inicio">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="32" cy="24" r="17"/><circle cx="32" cy="24" r="10.5"/>
+            <path d="M32 7v34M15 24h34M20 12l24 24M44 12L20 36M22 39v7M32 41v8M42 39v7"/>
+            <path d="M22 46c-3 4-3 8 0 11 3-3 3-7 0-11ZM32 49c-3 4-3 8 0 11 3-3 3-7 0-11ZM42 46c-3 4-3 8 0 11 3-3 3-7 0-11Z"/>
+          </svg>
+          <span><span class="nome">Filtro dos Sonhos</span><span class="sub" style="display:block">Pedras e Acessórios</span></span>
+        </a>
+        <p>Semijoias e pedras naturais em Itajaí/SC. Beleza, elegância e autenticidade em cada detalhe.</p>
+      </div>
+      <div>
+        <h3>Comprar</h3>
+        <a href="#catalogo">Todas as peças</a><br><a href="#sob-medida">Colar sob medida</a><br>
+        <a href="#pedras">Compre pela pedra</a><br><a href="#cuidados">Cuidados com a peça</a>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <a href="https://wa.me/5547997865869" target="_blank" rel="noopener">WhatsApp (47) 99786-5869</a><br>
+        <a href="https://www.instagram.com/lojafiltrodossonhospedras" target="_blank" rel="noopener">@lojafiltrodossonhospedras</a><br>
+        <p>Mercado Giassi — G1<br>Av. Osvaldo Reis, 839, Fazenda<br>Itajaí/SC</p>
+      </div>
+    </div>
+    <div class="fim">
+      <span>© Filtro dos Sonhos Pedras e Acessórios</span>
+      <span>Produzido por Hipa Digital</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5547997865869?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Falar com a loja no WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+</a>
+
+<dialog id="quickview" aria-labelledby="qvNome">
+  <button class="fechar" data-fecha="quickview" aria-label="Fechar">×</button>
+  <div class="dlg-corpo qv">
+    <img id="qvImg" src="img/e1f0ab5a9bbe.jpg" alt="">
+    <div>
+      <span class="nota" id="qvCat" style="margin:0"></span>
+      <h3 id="qvNome"></h3>
+      <p class="desc" id="qvDesc"></p>
+      <p class="preco"><b id="qvPreco"></b><small>Valor de exemplo neste modelo — confirmar na loja.</small></p>
+      <div class="linha-botoes">
+        <span class="qtd"><button id="qvMenos" aria-label="Diminuir quantidade">−</button><span id="qvQtd">1</span><button id="qvMais" aria-label="Aumentar quantidade">+</button></span>
+        <button class="btn" id="qvAdd">Adicionar à sacola</button>
+      </div>
+      <p class="nota" id="qvExtra"></p>
+    </div>
+  </div>
+</dialog>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitulo">
+  <div class="fundo" id="drawerFundo"></div>
+  <div class="painel">
+    <div class="cab"><h2 id="drawerTitulo">Sua sacola</h2><button class="fechar" style="position:static" id="fecharDrawer" aria-label="Fechar sacola">×</button></div>
+    <div class="itens" id="cartItens"></div>
+    <div class="rodape">
+      <div class="total"><span>Total</span><b id="cartTotal">R$ 0,00</b></div>
+      <button class="btn" id="irCheckout">Finalizar pedido</button>
+      <p class="mini">Valores de exemplo do modelo. Pagamento e entrega são confirmados com a loja.</p>
+    </div>
+  </div>
+</div>
+
+<dialog id="checkout" aria-labelledby="ckTitulo">
+  <button class="fechar" data-fecha="checkout" aria-label="Fechar">×</button>
+  <div class="dlg-corpo">
+    <div id="ckForm">
+      <h3 class="serif" id="ckTitulo" style="font-size:30px;margin-bottom:8px">Finalizar pedido</h3>
+      <p class="nota" style="margin-top:0">Demonstração do modelo: nenhum pagamento é cobrado aqui. Ao concluir, seu pedido vai pronto para o WhatsApp da loja.</p>
+      <form class="checkout" id="formCheckout">
+        <label>Seu nome<input name="nome" required autocomplete="name" placeholder="Como a loja te chama?"></label>
+        <label>Seu WhatsApp<input name="tel" required inputmode="tel" autocomplete="tel" placeholder="(47) 99999-9999"></label>
+        <div>
+          <span style="font-weight:600;font-size:15px;display:block;margin-bottom:8px">Como quer receber?</span>
+          <div class="radio-linha">
+            <label><input type="radio" name="entrega" value="Retirar na loja (Giassi G1)" checked>Retirar na loja</label>
+            <label><input type="radio" name="entrega" value="Envio (combinar frete)">Envio</label>
+          </div>
+        </div>
+        <label>Forma de pagamento (na versão final, direto no site)
+          <select name="pagamento"><option>Pix</option><option>Cartão de crédito</option><option>Combinar com a loja</option></select>
+        </label>
+        <label>Observações (opcional)<textarea name="obs" rows="2" placeholder="Tamanho do anel, comprimento do colar, presente…"></textarea></label>
+        <div class="aviso" id="ckResumo"></div>
+        <button class="btn wa" type="submit" style="justify-content:center">Enviar pedido para a loja</button>
+      </form>
+    </div>
+    <div id="ckOk" class="sucesso" hidden>
+      <div class="ok">✓</div>
+      <h3 class="serif" style="font-size:30px;margin-bottom:10px">Pedido montado!</h3>
+      <p class="desc" style="color:var(--muted)">Abrimos o WhatsApp da loja com o pedido pronto — é só apertar “enviar” por lá. Se não abrir, use o botão abaixo.</p>
+      <p><a class="btn wa" id="ckWaLink" href="#" target="_blank" rel="noopener">Abrir WhatsApp da loja</a></p>
+      <button class="btn ghost" data-fecha="checkout">Continuar vendo as peças</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var WA = "5547997865869";
+var PRODUTOS = [
+ {id:1, nome:"Colar de ametista com pérola barroca", cat:"colares", pedra:"Ametista", preco:189, img:"img/e1f0ab5a9bbe.jpg", tag:"Confecção própria", desc:"Contas de pedra natural roxa com pérola barroca — o colar artesanal da casa, que você pode encomendar em outras cores e comprimentos.", extra:"Sob medida: escolha combinação e comprimento no WhatsApp."},
+ {id:2, nome:"Colar de olho de tigre com pérola", cat:"colares", pedra:"Olho de tigre", preco:169, img:"img/e9d3e5e34a95.jpg", tag:"Confecção própria", desc:"Olho de tigre dourado e terroso, pedra tradicionalmente ligada à coragem e à confiança, em colar de confecção própria.", extra:"Sob medida: escolha combinação e comprimento no WhatsApp."},
+ {id:3, nome:"Colar riviera dourado", cat:"colares", pedra:"Semijoia dourada", preco:249, img:"img/830628086a33.jpg", tag:"Clássico", desc:"O clássico que ilumina o colo e transita do dia a dia à produção especial — combine com brincos e anéis da loja.", extra:"Veja as combinações no Instagram da loja."},
+ {id:4, nome:"Brinco gota dourado", cat:"brincos", pedra:"Semijoia dourada", preco:119, img:"img/a5b31231ec0f.jpg", tag:"Mais desejado", desc:"Gota dourada de presença, daquelas peças que transformam qualquer produção com um único detalhe.", extra:""},
+ {id:5, nome:"Conjunto pedra verde", cat:"brincos", pedra:"Pedra verde", preco:219, img:"img/ebaa4847852d.jpg", tag:"Conjunto", desc:"Brincos e colar com pedra verde oval cercada de brilho — elegância que chama atenção nos detalhes.", extra:""},
+ {id:6, nome:"Anel com pedra natural", cat:"aneis", pedra:"Pedras variadas", preco:99, img:"img/4ccc808c24e5.jpg", tag:"Na loja", desc:"Modelos dourados com pedras de várias cores para você provar na loja e escolher o seu favorito.", extra:"Informe seu tamanho de anel nas observações do pedido."},
+ {id:7, nome:"Conjunto cristal turmalinado", cat:"aneis", pedra:"Cristal turmalinado", preco:199, img:"img/cd0ec12e010c.jpg", tag:"Sob encomenda", desc:"Formas geométricas douradas com a beleza única do cristal turmalinado: moderno, atemporal e com personalidade.", extra:"Peça sob encomenda — confirme prazo no WhatsApp."},
+ {id:8, nome:"Pulseira de ametista e quartzo", cat:"pulseiras", pedra:"Ametista", preco:89, img:"img/c4d010d56920.jpg", tag:"Pedras naturais", desc:"Contas polidas de ametista e quartzo em pulseira elástica, fácil de combinar e de presentear.", extra:""},
+ {id:9, nome:"Pulseira quartzo rosa", cat:"pulseiras", pedra:"Quartzo rosa", preco:79, img:"img/e537701e7f81.jpg", tag:"Pedras naturais", desc:"Rosa suave do quartzo, pedra tradicionalmente associada ao amor e à leveza, para usar todos os dias.", extra:""},
+ {id:10, nome:"Pedras roladas (unidade)", cat:"pedras", pedra:"Pedras variadas", preco:25, img:"img/247502f3bd30.jpg", tag:"Para colecionar", desc:"Pedras naturais polidas de várias cores para carregar, presentear ou montar a sua coleção.", extra:"Escolha as suas pessoalmente na loja do Giassi."},
+ {id:11, nome:"Kit pedras de proteção", cat:"pedras", pedra:"Turmalina e obsidiana", preco:45, img:"img/4b2bca99de50.jpg", tag:"Proteção", desc:"Turmalina negra, obsidiana e olho de tigre: pedras tradicionalmente associadas à proteção e ao equilíbrio.", extra:""},
+ {id:12, nome:"Quartzo rosa bruto", cat:"pedras", pedra:"Quartzo rosa", preco:59, img:"img/90a6a6cfd65f.jpg", tag:"Decoração", desc:"Drusa de quartzo rosa para o seu cantinho — beleza natural que também vira presente com significado.", extra:""}
+];
+var CATS = [["todas","Todas"],["colares","Colares"],["brincos","Brincos"],["aneis","Anéis"],["pulseiras","Pulseiras"],["pedras","Pedras naturais"]];
+var PEDRAS = [
+ ["Ametista","#6b4e7a","Calma e clareza para os dias corridos.","ametista"],
+ ["Olho de tigre","#a97a2f","Coragem, confiança e estabilidade.","olho de tigre"],
+ ["Quartzo rosa","#d9a7a0","Amor, leveza e autocuidado.","quartzo rosa"],
+ ["Turmalina negra","#2b2320","Proteção e afastamento de energias negativas.","turmalina"],
+ ["Citrino","#d9a83c","Prosperidade, alegria e foco.","citrino"],
+ ["Obsidiana","#3a3f4a","Força, aterramento e proteção.","obsidiana"]
+];
+var fmt = function(v){ return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); };
+var $ = function(s){ return document.querySelector(s); };
+var catAtual = "todas", termo = "", ordem = "destaque";
+var sacola = {}; // id -> qtd
+var qvId = null, qvQtd = 1, ultimoFoco = null;
+
+/* faixa de pedras */
+var nomes = PEDRAS.map(function(p){return p[0];}).concat(["Pérola barroca","Cristal turmalinado","Semijoias douradas"]);
+$("#trilho").innerHTML = nomes.concat(nomes).map(function(n){return "<span>"+n+"</span>";}).join("");
+
+/* chips */
+$("#chips").innerHTML = CATS.map(function(c){
+  return '<button class="chip" data-cat="'+c[0]+'" aria-pressed="'+(c[0]==="todas")+'">'+c[1]+"</button>";
+}).join("");
+$("#chips").addEventListener("click", function(e){
+  var b = e.target.closest("[data-cat]"); if(!b) return;
+  catAtual = b.dataset.cat;
+  document.querySelectorAll("#chips .chip").forEach(function(x){ x.setAttribute("aria-pressed", x===b); });
+  render();
+});
+$("#busca").addEventListener("input", function(e){ termo = e.target.value.trim().toLowerCase(); render(); });
+$("#ordem").addEventListener("change", function(e){ ordem = e.target.value; render(); });
+
+function lista(){
+  var l = PRODUTOS.filter(function(p){
+    var okCat = catAtual==="todas" || p.cat===catAtual;
+    var okTermo = !termo || (p.nome+" "+p.pedra+" "+p.cat).toLowerCase().indexOf(termo) > -1;
+    return okCat && okTermo;
+  });
+  if(ordem==="menor") l.sort(function(a,b){return a.preco-b.preco;});
+  if(ordem==="maior") l.sort(function(a,b){return b.preco-a.preco;});
+  if(ordem==="nome") l.sort(function(a,b){return a.nome.localeCompare(b.nome,"pt-BR");});
+  return l;
+}
+function render(){
+  var l = lista();
+  $("#grid").innerHTML = l.length ? l.map(function(p){
+    return '<article class="prod">'+
+      '<button class="ph" data-ver="'+p.id+'" aria-label="Ver detalhes de '+p.nome+'"><img src="'+p.img+'" alt="'+p.nome+'" loading="lazy"><span class="tag">'+p.tag+'</span></button>'+
+      '<div class="corpo"><h3>'+p.nome+'</h3><span class="pedra">'+p.pedra+'</span>'+
+      '<div class="preco"><b>'+fmt(p.preco)+'</b><small>valor de exemplo · a confirmar</small></div>'+
+      '<button class="add" data-add="'+p.id+'">Adicionar à sacola</button></div></article>';
+  }).join("") : '<p class="vazio">Nenhuma peça encontrada. Tente outra pedra ou categoria — ou pergunte no WhatsApp, a loja tem muito mais na vitrine.</p>';
+}
+$("#grid").addEventListener("click", function(e){
+  var add = e.target.closest("[data-add]"), ver = e.target.closest("[data-ver]");
+  if(add) adicionar(+add.dataset.add, 1);
+  else if(ver) abrirQV(+ver.dataset.ver);
+});
+
+/* pedras */
+$("#pedrasGrid").innerHTML = PEDRAS.map(function(p){
+  return '<button class="pedra-card" data-pedra="'+p[3]+'"><span class="gema" style="background:'+p[1]+';display:block"></span><h3>'+p[0]+'</h3><p>'+p[2]+'</p><span class="ver">Ver peças com '+p[0].toLowerCase()+'</span></button>';
+}).join("");
+$("#pedrasGrid").addEventListener("click", function(e){
+  var b = e.target.closest("[data-pedra]"); if(!b) return;
+  termo = b.dataset.pedra; $("#busca").value = termo;
+  catAtual = "todas";
+  document.querySelectorAll("#chips .chip").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.cat==="todas"); });
+  render();
+  document.getElementById("catalogo").scrollIntoView({behavior:"smooth"});
+  if(!lista().length) toast("Essa pedra você encontra na loja — pergunte no WhatsApp!");
+});
+
+/* sacola */
+function totalItens(){ return Object.values(sacola).reduce(function(a,b){return a+b;},0); }
+function totalValor(){ return Object.entries(sacola).reduce(function(s,e){
+  var p = PRODUTOS.find(function(x){return x.id===+e[0];}); return s + p.preco*e[1];
+},0); }
+function adicionar(id, qtd){
+  sacola[id] = (sacola[id]||0) + qtd;
+  atualizarSacola();
+  var p = PRODUTOS.find(function(x){return x.id===id;});
+  toast(p.nome + " na sacola ✓");
+}
+function atualizarSacola(){
+  $("#cartCount").textContent = totalItens();
+  var ids = Object.keys(sacola);
+  $("#cartItens").innerHTML = ids.length ? ids.map(function(id){
+    var p = PRODUTOS.find(function(x){return x.id===+id;});
+    return '<div class="item"><img src="'+p.img+'" alt="">'+
+      '<div><div class="nm">'+p.nome+'</div><div class="un">'+fmt(p.preco)+' cada</div>'+
+      '<span class="qtd" style="margin-top:6px"><button data-menos="'+id+'" aria-label="Diminuir">−</button><span>'+sacola[id]+'</span><button data-mais="'+id+'" aria-label="Aumentar">+</button></span>'+
+      '<br><button class="rem" data-rem="'+id+'">Remover</button></div>'+
+      '<b>'+fmt(p.preco*sacola[id])+'</b></div>';
+  }).join("") : '<p class="vazio">Sua sacola está vazia.<br>Que tal começar por um colar sob medida?</p>';
+  $("#cartTotal").textContent = fmt(totalValor());
+  $("#irCheckout").disabled = !ids.length;
+  $("#irCheckout").style.opacity = ids.length ? 1 : .5;
+}
+$("#cartItens").addEventListener("click", function(e){
+  var mais=e.target.closest("[data-mais]"), menos=e.target.closest("[data-menos]"), rem=e.target.closest("[data-rem]");
+  if(mais) sacola[mais.dataset.mais]++;
+  else if(menos){ var id=menos.dataset.menos; sacola[id]--; if(sacola[id]<=0) delete sacola[id]; }
+  else if(rem) delete sacola[rem.dataset.rem];
+  else return;
+  atualizarSacola();
+});
+function abrirDrawer(){ ultimoFoco=document.activeElement; $("#drawer").classList.add("aberto"); $("#fecharDrawer").focus(); }
+function fecharDrawer(){ $("#drawer").classList.remove("aberto"); if(ultimoFoco) ultimoFoco.focus(); }
+$("#abrirCarrinho").addEventListener("click", abrirDrawer);
+$("#fecharDrawer").addEventListener("click", fecharDrawer);
+$("#drawerFundo").addEventListener("click", fecharDrawer);
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") fecharDrawer(); });
+
+/* quick view */
+function abrirQV(id){
+  var p = PRODUTOS.find(function(x){return x.id===id;});
+  qvId=id; qvQtd=1; $("#qvQtd").textContent=1;
+  $("#qvImg").src=p.img; $("#qvImg").alt=p.nome;
+  $("#qvCat").textContent=p.tag+" · "+p.pedra;
+  $("#qvNome").textContent=p.nome;
+  $("#qvDesc").textContent=p.desc;
+  $("#qvPreco").textContent=fmt(p.preco);
+  $("#qvExtra").textContent=p.extra;
+  $("#quickview").showModal();
+}
+$("#qvMais").addEventListener("click", function(){ qvQtd=Math.min(20,qvQtd+1); $("#qvQtd").textContent=qvQtd; });
+$("#qvMenos").addEventListener("click", function(){ qvQtd=Math.max(1,qvQtd-1); $("#qvQtd").textContent=qvQtd; });
+$("#qvAdd").addEventListener("click", function(){ adicionar(qvId,qvQtd); $("#quickview").close(); abrirDrawer(); });
+
+/* checkout simulado */
+$("#irCheckout").addEventListener("click", function(){
+  fecharDrawer();
+  $("#ckForm").hidden=false; $("#ckOk").hidden=true;
+  $("#ckResumo").innerHTML = Object.keys(sacola).map(function(id){
+    var p=PRODUTOS.find(function(x){return x.id===+id;});
+    return sacola[id]+"× "+p.nome+" — "+fmt(p.preco*sacola[id]);
+  }).join("<br>") + "<br><b>Total (exemplo): "+fmt(totalValor())+"</b>";
+  $("#checkout").showModal();
+});
+$("#formCheckout").addEventListener("submit", function(e){
+  e.preventDefault();
+  var f = new FormData(e.target);
+  var linhas = ["Olá! Sou "+f.get("nome")+" e montei este pedido pelo site:",""];
+  Object.keys(sacola).forEach(function(id){
+    var p=PRODUTOS.find(function(x){return x.id===+id;});
+    linhas.push("• "+sacola[id]+"× "+p.nome+" — "+fmt(p.preco*sacola[id]));
+  });
+  linhas.push("", "Total (a confirmar): "+fmt(totalValor()));
+  linhas.push("Recebimento: "+f.get("entrega"));
+  linhas.push("Pagamento: "+f.get("pagamento"));
+  if(f.get("obs")) linhas.push("Observações: "+f.get("obs"));
+  linhas.push("", "Pode confirmar disponibilidade e valores?");
+  var url = "https://wa.me/"+WA+"?text="+encodeURIComponent(linhas.join("\n"));
+  $("#ckWaLink").href = url;
+  /* Tenta pagamento online (InfinitePay via /api/checkout).
+     Sem INFINITEPAY_HANDLE configurada, cai para o pedido no WhatsApp. */
+  var items = Object.keys(sacola).map(function(id){
+    var p=PRODUTOS.find(function(x){return x.id===+id;});
+    return {description:p.nome, quantity:sacola[id], price:Math.round(p.preco*100)};
+  });
+  fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({items:items,redirect_url:location.origin+"/?pedido=ok"})})
+  .then(function(r){ return r.ok ? r.json() : null; })
+  .then(function(d){
+    $("#ckForm").hidden=true; $("#ckOk").hidden=false;
+    if(d && d.url){ window.open(d.url,"_blank","noopener"); }
+    else { window.open(url,"_blank","noopener"); }
+    sacola={}; atualizarSacola();
+  })
+  .catch(function(){
+    $("#ckForm").hidden=true; $("#ckOk").hidden=false;
+    window.open(url,"_blank","noopener");
+    sacola={}; atualizarSacola();
+  });
+});
+document.querySelectorAll("[data-fecha]").forEach(function(b){
+  b.addEventListener("click", function(){ document.getElementById(b.dataset.fecha).close(); });
+});
+document.querySelectorAll("dialog").forEach(function(d){
+  d.addEventListener("click", function(e){ if(e.target===d) d.close(); });
+});
+
+/* toast */
+var toastTimer;
+function toast(msg){
+  var t=$("#toast"); t.textContent=msg; t.classList.add("mostra");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("mostra");},2600);
+}
+render(); atualizarSacola();
+</script>
+</body>
+</html>
